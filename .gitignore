@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.local
+.vercel/
+public/verify.bundle.js
+e2e/out/
+*.log
+
+.vercel
+.env*
+!.env.example

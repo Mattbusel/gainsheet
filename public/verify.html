@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a Gainsheet statement</title>
+<meta name="description" content="Check in your browser that a Gainsheet gains statement is genuine and unchanged: post-quantum signature (ML-DSA-65 + SLH-DSA) and the wallet's own ownership proof.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"><span>Gainsheet</span></a>
+  <nav><a href="/">Make a report</a><a href="https://github.com/Mattbusel/gainsheet">Code</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>Check a statement</h1>
+    <p class="lead">Got a Gainsheet statement from a client or a friend? Drop the <code>.statement.json</code> file here to see whether it is genuine and whether anything in it was changed. The check runs in your browser.</p>
+    <div class="card">
+      <div id="drop" class="drop">
+        <p><b>Drop the statement file here</b></p>
+        <p class="help">or <label for="file" style="color:var(--brand);cursor:pointer;text-decoration:underline">choose a file</label><input id="file" type="file" accept=".json,application/json" hidden></p>
+      </div>
+      <details style="margin-top:12px"><summary class="help">Or paste the statement text</summary>
+        <textarea id="paste" placeholder='{"v":"gainsheet-statement/1", ...}'></textarea>
+        <button id="check-paste" class="secondary small">Check pasted text</button>
+      </details>
+    </div>
+  </section>
+  <section id="out" hidden style="max-width:720px;margin:20px auto 0"></section>
+</main>
+<footer>
+  <p><a href="https://www.coingecko.com/en/api?utm_source=gainsheet&amp;utm_medium=referral" target="_blank" rel="noopener">Data provided by CoinGecko</a> · Built on Solana · Statements signed with <a href="https://github.com/Mattbusel/qstate">qstate</a> post-quantum signatures · Made by Tensorust</p>
+  <p class="muted">Not tax advice.</p>
+</footer>
+<script type="module" src="/verify.bundle.js"></script>
+</body>
+</html>

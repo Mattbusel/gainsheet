@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gainsheet: your Solana gains report in plain English</title>
+<meta name="description" content="Paste a Solana wallet and see what you gained or lost this year, in your own currency. Every sale, CSV for your accountant, and a statement sealed with a post-quantum signature.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28"><span>Gainsheet</span></a>
+  <nav><a href="/verify">Check a statement</a><a href="https://github.com/Mattbusel/gainsheet">Code</a></nav>
+</header>
+
+<main>
+  <section id="start" class="hero">
+    <h1>What did your Solana wallet make this year?</h1>
+    <p class="lead">Paste a wallet address and get your gains and losses in plain English, in your own currency. Every sale listed, a spreadsheet for your accountant, and a statement nobody can quietly edit.</p>
+
+    <div id="error" class="card error" hidden role="alert"></div>
+    <form id="form" class="card form" autocomplete="off">
+      <label for="wallet">Solana wallet address</label>
+      <div class="row">
+        <input id="wallet" name="wallet" spellcheck="false" placeholder="Paste a wallet address, e.g. 7xKX…" aria-describedby="wallet-help">
+        <button type="button" id="connect" class="secondary">Connect wallet</button>
+      </div>
+      <p id="wallet-help" class="help">Your address is public on Solana, so pasting it is safe. Never share your secret recovery phrase with anyone.</p>
+      <div id="wallet-pick" class="pick" hidden></div>
+      <div id="connected" class="connected" hidden>
+        <span id="connected-text"></span>
+        <label class="check"><input type="checkbox" id="prove" checked> Add proof this wallet is mine (you sign a short message: no transaction, no fee)</label>
+      </div>
+      <div class="row two">
+        <label>Currency
+          <select id="currency" name="currency"></select>
+        </label>
+        <label>Year
+          <select id="year" name="year">
+            <option value="2026">2026 so far</option>
+            <option value="2025">2025</option>
+          </select>
+        </label>
+      </div>
+      <button id="go" class="primary" type="submit">Show my gains</button>
+      <p class="help center">Just looking? <a href="#" id="example">Try an example wallet</a></p>
+    </form>
+
+    <ul class="how">
+      <li><b>1</b><span>We read every swap the wallet made on Solana, using Coingecko's onchain data.</span></li>
+      <li><b>2</b><span>Each sale is matched to what you paid (first in, first out) and converted to your currency on the day.</span></li>
+      <li><b>3</b><span>You get totals, every sale, a CSV, and a signed statement your accountant can check.</span></li>
+    </ul>
+  </section>
+
+  <section id="progress" class="card progress" hidden aria-live="polite">
+    <div class="spinner" aria-hidden="true"></div>
+    <p id="progress-text">Reading your swaps…</p>
+    <p class="help">This takes a few seconds: we look at every swap since January last year.</p>
+  </section>
+
+  <section id="result" hidden>
+    <div class="result-head">
+      <div>
+        <div class="eyebrow" id="r-meta"></div>
+        <h2 id="r-headline"></h2>
+        <p id="r-sub" class="sub"></p>
+      </div>
+      <button id="again" class="secondary small">Check another wallet</button>
+    </div>
+
+    <div class="cards">
+      <div class="stat"><span>Gains</span><b id="r-gains" class="pos"></b></div>
+      <div class="stat"><span>Losses</span><b id="r-losses" class="neg"></b></div>
+      <div class="stat big"><span>Net result</span><b id="r-net"></b></div>
+      <div class="stat"><span>Sales</span><b id="r-sells"></b></div>
+    </div>
+
+    <div class="highlights" id="r-highlights"></div>
+
+    <div id="r-unknown" class="card amber" hidden></div>
+
+    <p class="attribution">Trades, prices and exchange rates: <a href="https://www.coingecko.com/en/api?utm_source=gainsheet&amp;utm_medium=referral" target="_blank" rel="noopener">Data provided by CoinGecko</a>. Balances read from Solana.</p>
+
+    <div class="actions">
+      <button id="dl-csv" class="primary">Download spreadsheet (CSV)</button>
+      <button id="dl-json" class="secondary">Download signed statement</button>
+      <button id="print" class="secondary">Print or save as PDF</button>
+    </div>
+
+    <div class="card seal" id="r-seal"></div>
+
+    <h3>Every sale <span class="muted" id="r-count"></span></h3>
+    <p class="help">Swapping one token for another counts as selling the token you gave up. That is how most tax offices see it.</p>
+    <div class="filters" role="tablist">
+      <button class="chip on" data-f="all">All</button>
+      <button class="chip" data-f="known">Known cost</button>
+      <button class="chip" data-f="unknown">Unknown cost</button>
+    </div>
+    <div class="table-wrap">
+      <table id="r-table">
+        <thead><tr><th>Date</th><th>Sold</th><th>Got</th><th class="num">Sold for</th><th class="num">Paid</th><th class="num">Gain or loss</th><th class="num">Held</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <button id="more" class="secondary small" hidden>Show all</button>
+    <p class="attribution small">Data provided by <a href="https://www.coingecko.com/en/api?utm_source=gainsheet&amp;utm_medium=referral" target="_blank" rel="noopener">CoinGecko</a>.</p>
+
+    <details class="card details" id="r-cross"></details>
+    <details class="card details" id="r-method"></details>
+
+    <p class="disclaimer" id="r-disclaimer"></p>
+  </section>
+</main>
+
+<footer>
+  <p><a href="https://www.coingecko.com/en/api?utm_source=gainsheet&amp;utm_medium=referral" target="_blank" rel="noopener">Data provided by CoinGecko</a> · Built on Solana · Statements signed with <a href="https://github.com/Mattbusel/qstate">qstate</a> post-quantum signatures · Made by Tensorust</p>
+  <p class="muted">Not tax advice. Gainsheet shows what public onchain data says; check the numbers with your accountant.</p>
+</footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+name: demo
+# Drives the live app in Chromium with Playwright: screenshots, a screen recording, and the downloaded files.
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: App URL
+        default: https://gainsheet.tensorust.com
+      wallet:
+        description: Solana wallet for the walkthrough
+        default: FgA5FPEsZubcUJqqDadgH35xq7oc8grWeTTYaCqRKm6o
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm install --no-save playwright@1
+      - run: npx playwright install --with-deps chromium
+      - run: node e2e/demo.mjs
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+          WALLET: ${{ inputs.wallet }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo
+          path: e2e/out/

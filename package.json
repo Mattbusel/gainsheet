@@ -1,0 +1,22 @@
+{
+  "name": "gainsheet",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Plain-English gains report for Solana wallets: Coingecko onchain trades, FIFO in your currency, CSV for your accountant, post-quantum signed statement.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/build.js",
+    "dev": "node scripts/build.js && node --env-file-if-exists=.env scripts/dev.js",
+    "report": "node --env-file-if-exists=.env scripts/cli.js"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "devDependencies": {
+    "@noble/curves": "^2.0.1",
+    "@noble/post-quantum": "^0.7.1",
+    "esbuild": "^0.27.0"
+  },
+  "license": "Apache-2.0"
+}
