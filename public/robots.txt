@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gainsheet.tensorust.com/sitemap.xml

@@ -3,10 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gainsheet: your Solana gains report in plain English</title>
-<meta name="description" content="Paste a Solana wallet and see what you gained or lost this year, in your own currency. Every sale, CSV for your accountant, and a statement sealed with a post-quantum signature.">
+<title>Gainsheet: what did your Solana wallet make this year? Gains and losses in plain English</title>
+<meta name="description" content="Paste a Solana wallet and see what you gained or lost this year, in your own currency: every sale matched first in, first out, a CSV for your accountant, and a signed statement nobody can quietly edit.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tensorust">
+<meta property="og:title" content="What did your Solana wallet really make?">
+<meta property="og:description" content="Paste a Solana wallet and see what you gained or lost this year, in your own currency: every sale matched first in, first out, a CSV for your accountant, and a signed statement nobody can quietly edit">
+<meta property="og:url" content="https://gainsheet.tensorust.com/">
+<meta property="og:image" content="https://gainsheet.tensorust.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What did your Solana wallet really make?">
+<meta name="twitter:description" content="Paste a Solana wallet and see what you gained or lost this year, in your own currency: every sale matched first in, first out, a CSV for your accountant, and a signed statement nobody can quietly edit">
+<meta name="twitter:image" content="https://gainsheet.tensorust.com/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Gainsheet", "description": "Paste a Solana wallet and see what you gained or lost this year, in your own currency: every sale matched first in, first out, a CSV for your accountant, and a signed statement nobody can quietly edit.", "url": "https://gainsheet.tensorust.com/", "image": "https://gainsheet.tensorust.com/og.png", "provider": {"@type": "Organization", "name": "Tensorust LLC", "url": "https://tensorust.com"}, "offers": [{"@type": "Offer", "name": "Gains report", "price": "0", "priceCurrency": "USD", "url": "https://gainsheet.tensorust.com/", "availability": "https://schema.org/InStock"}], "applicationCategory": "BusinessApplication", "operatingSystem": "Web"}</script>
+<link rel="canonical" href="https://gainsheet.tensorust.com/">
 </head>
 <body>
 <header class="top">
@@ -15,8 +29,18 @@
 </header>
 
 <main>
-  <section id="start" class="hero">
-    <h1>What did your Solana wallet make this year?</h1>
+  <style id="trx-css">.trx{--a:#50fa7b;background:linear-gradient(160deg,#0b0f18,#121826);color:#eef1f7;border:1px solid #232a3a;border-radius:16px;padding:30px 30px 24px;margin:8px 0 28px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.trx *{box-sizing:border-box}.trx a{color:var(--a)}.trx-k{color:var(--a);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.trx h1,.trx .trx-h{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.02em;margin:12px 0 10px;color:#fff;font-weight:800}
+.trx-t{font-size:18px;color:#c9d0de;max-width:62ch;margin:0 0 8px}.trx-tri{font-size:15px;color:#8f99ad;margin:0 0 18px;font-weight:600}
+.trx-buy{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}.trx-b{display:inline-block;padding:11px 18px;border-radius:9px;font-weight:700;text-decoration:none;border:1px solid var(--a);color:var(--a)!important;font-size:15px}
+.trx-b.p{background:var(--a);color:#06101c!important}.trx-n{font-size:13px;color:#8f99ad}
+.trx-proof{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.trx-proof a{display:block;text-decoration:none;border:1px solid #273046;background:#0e1320;border-radius:11px;padding:11px 13px}
+.trx-proof b{display:block;color:#fff;font-size:22px;line-height:1.2}.trx-proof span{display:block;color:#8f99ad;font-size:12.5px;line-height:1.35;margin-top:3px}
+.trx-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}.trx h2{color:#fff;font-size:20px;margin:0 0 10px}.trx ul,.trx ol{margin:0;padding-left:18px;color:#c9d0de;font-size:14.5px}.trx li{margin:0 0 7px}
+.trx-ang{margin-top:22px!important}.trx-ang b{color:#fff}.trx-ang span{color:#8f99ad}</style><section class="trx" id="top-pitch"><div class="trx-k">Gainsheet · your crypto year, in plain English</div><h1 class="trx-h">What did your Solana wallet really make?</h1><p class="trx-t">Every swap, matched to what you paid and converted to your currency on the day, then sealed in a signed statement your accountant can check and nobody can quietly edit.</p><p class="trx-tri">Every sale. Your currency. A statement that can&#x27;t be edited.</p><div class="trx-buy"><a class="trx-b p" href="#form">Show my gains</a><a class="trx-b" href="/verify">Check a statement</a><span class="trx-n">Your address is public on Solana. Never share your recovery phrase.</span></div><div class="trx-proof"></div></section>
+<section id="start" class="hero">
+    <h2 id="tool" style="margin-top:8px">What did your Solana wallet make this year?</h2>
     <p class="lead">Paste a wallet address and get your gains and losses in plain English, in your own currency. Every sale listed, a spreadsheet for your accountant, and a statement nobody can quietly edit.</p>
 
     <div id="error" class="card error" hidden role="alert"></div>
